@@ -1,36 +1,33 @@
 # Exercise: Implement univariate Newton’s method as a Python function
 
-def newton(x):
-    def f0(x):
-        f= x^2-4*x+6
-        return f
+def newton_optimize(x_0, fun):
+    tmp = 0
+    def newton(x):
+        def f(x):
+            return eval(fun, {'x': x}) #
+
+        def f1(x, ep=0.000001):
+            result = (f(x+ep) - f(x)) / ep
+            return result
+
+        def f2(x, ep=0.000001):
+            result = (f1(x+ep) - f1(x)) / ep
+            return result 
     
-    def f1(x):
-        f= 2*x-4
-        return f
+        x_1 = x - f1(x)/f2(x)
+        return x_1
     
-    def f2(x):
-        f=2
-        return f
+    previous_newton = newton(x_0)
+
+    for i in range(100):
+        tmp = newton(previous_newton) #new x_1
+        if tmp == previous_newton:
+            break
         
-    x_1 = x - f1(x)/f2(x)
-    return x_1
+        else:
+            previous_newton = tmp
 
-
-x_0 = int(input("plz input a starting value):"))
-tmp = 0
-previous_newton = newton(x_0)
-
-for i in range(100):
-    tmp = newton(previous_newton) #new x_1
-    if tmp == previous_newton:
-        break
-        
-    else:
-        previous_newton = tmp
-
-print(tmp)
-
+    return tmp
 
 
 #import newton
